@@ -1,0 +1,24 @@
+<div class="fondo">
+  <form class="tarjeta caja" [formGroup]="form" (ngSubmit)="entrar()">
+    <h1>Agenda de Citas Médicas</h1>
+    <p class="nota">Inicia sesión para continuar</p>
+
+    <label>
+      Usuario
+      <input formControlName="usuario" autocomplete="username" autofocus />
+    </label>
+
+    <label>
+      Contraseña
+      <input type="password" formControlName="clave" autocomplete="current-password" />
+    </label>
+
+    @if (error()) {
+      <p class="alerta-error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+  </form>
+</div>

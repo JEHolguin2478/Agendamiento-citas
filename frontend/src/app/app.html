@@ -1,0 +1,30 @@
+<!-- La barra solo aparece si hay alguien con sesión iniciada -->
+@if (auth.usuario(); as usuario) {
+  <header class="barra">
+    <strong class="marca">Agenda de Citas Médicas</strong>
+
+    <!--
+      routerLink        → navega SIN recargar la página
+      routerLinkActive  → agrega la clase "activo" al enlace de la página actual
+    -->
+    <nav>
+      @if (auth.esAdmin()) {
+        <a routerLink="/pacientes" routerLinkActive="activo">Pacientes</a>
+        <a routerLink="/agenda" routerLinkActive="activo">Agenda</a>
+      }
+      <a routerLink="/porteria" routerLinkActive="activo">Portería</a>
+    </nav>
+
+    <div class="usuario">
+      <span>{{ usuario.nombre }} <small>({{ usuario.rol }})</small></span>
+      <button class="secundario pequeno" (click)="auth.cerrarSesion()">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+} @else {
+  <!-- Sin sesión: solo el login, a pantalla completa -->
+  <router-outlet />
+}

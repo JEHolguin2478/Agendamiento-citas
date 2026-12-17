@@ -1,0 +1,92 @@
+<!--
+  [formGroup]="form"          → conecta este <form> con el FormGroup de la clase
+  formControlName="nombres"   → conecta cada input con su campo
+  (ngSubmit)="guardar()"      → se ejecuta al pulsar el botón "submit" o Enter
+-->
+<form [formGroup]="form" (ngSubmit)="guardar()" class="rejilla">
+  <label>
+    Tipo de documento
+    <select formControlName="tipo_documento">
+      @for (t of tiposDocumento; track t.valor) {
+        <option [value]="t.valor">{{ t.texto }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Número de documento
+    <input formControlName="cedula" />
+  </label>
+
+  <label>
+    Nombres *
+    <input formControlName="nombres" autocomplete="off" />
+    @if (invalido('nombres')) { <small class="error">Escribe los nombres.</small> }
+  </label>
+
+  <label>
+    Apellidos *
+    <input formControlName="apellidos" autocomplete="off" />
+    @if (invalido('apellidos')) { <small class="error">Escribe los apellidos.</small> }
+  </label>
+
+  <label>
+    Fecha de nacimiento *
+    <input type="date" formControlName="fecha_nacimiento" [max]="hoy" />
+    @if (invalido('fecha_nacimiento')) { <small class="error">Indica la fecha de nacimiento.</small> }
+  </label>
+
+  <label>
+    Sexo *
+    <select formControlName="sexo">
+      <option value="" disabled>Selecciona…</option>
+      <option value="F">Femenino</option>
+      <option value="M">Masculino</option>
+      <option value="O">Otro</option>
+    </select>
+    @if (invalido('sexo')) { <small class="error">Selecciona el sexo.</small> }
+  </label>
+
+  <label>
+    Teléfono *
+    <input type="tel" formControlName="telefono" />
+    @if (invalido('telefono')) { <small class="error">Teléfono no válido (7 a 20 dígitos).</small> }
+  </label>
+
+  <label>
+    Correo
+    <input type="email" formControlName="correo" />
+    @if (invalido('correo')) { <small class="error">Correo no válido.</small> }
+  </label>
+
+  <label class="ancho">
+    Dirección
+    <input formControlName="direccion" />
+  </label>
+
+  <label>
+    EPS
+    <input formControlName="eps" />
+  </label>
+
+  <!-- Errores por campo que mandó el servidor (validación de PHP) -->
+  @if (error()) {
+    <div class="alerta-error ancho">
+      {{ error() }}
+      <ul>
+        @for (e of erroresServidor() | keyvalue; track e.key) {
+          <li>{{ e.value }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <div class="acciones ancho">
+    @if (permitirCancelar()) {
+      <button type="button" class="secundario" (click)="cancelado.emit()">Cancelar</button>
+    }
+    <button type="submit" [disabled]="guardando()">
+      {{ guardando() ? 'Guardando…' : (paciente() ? 'Guardar cambios' : 'Registrar paciente') }}
+    </button>
+  </div>
+</form>

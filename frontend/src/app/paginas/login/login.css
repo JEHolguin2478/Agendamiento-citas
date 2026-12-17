@@ -1,0 +1,23 @@
+.fondo {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0f6e8c, #0b4f66);
+  padding: 1rem;
+}
+
+.caja {
+  width: min(360px, 100%);
+  display: grid;
+  gap: 0.9rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #0f6e8c;
+}
+
+.nota {
+  margin: -0.5rem 0 0.25rem;
+}

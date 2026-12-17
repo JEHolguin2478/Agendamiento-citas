@@ -1,0 +1,36 @@
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.4rem;
+}
+
+.hora {
+  background: #e6f4ea;
+  color: #1e6b34;
+  border: 1px solid #b7dfc3;
+  padding: 0.4rem 0;
+}
+
+.hora:disabled {
+  background: #eceff1;
+  color: #9aa5ad;
+  border-color: #dde3e7;
+  text-decoration: line-through;
+}
+
+.hora.elegida {
+  background: #0f6e8c;
+  color: white;
+  border-color: #0f6e8c;
+}

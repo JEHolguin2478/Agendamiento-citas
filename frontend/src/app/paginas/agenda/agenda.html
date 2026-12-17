@@ -1,0 +1,61 @@
+<h2>Agenda del día</h2>
+
+<section class="tarjeta">
+  <div class="filtros">
+    <label>
+      Fecha
+      <input type="date" [(ngModel)]="fecha" (change)="cargar()" />
+    </label>
+    <label>
+      Profesional
+      <select [(ngModel)]="profesionalId" (change)="cargar()">
+        <option [ngValue]="null">Todos</option>
+        @for (p of profesionales(); track p.id) {
+          <option [ngValue]="p.id">{{ p.nombre }} — {{ p.especialidad }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  <p class="resumen">
+    <span class="estado programada">{{ contar('programada') }} programadas</span>
+    <span class="estado atendida">{{ contar('atendida') }} atendidas</span>
+    <span class="estado cancelada">{{ contar('cancelada') }} canceladas</span>
+  </p>
+
+  @if (error()) {
+    <p class="alerta-error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="nota">Cargando…</p>
+  } @else if (citas().length === 0) {
+    <p class="nota">No hay citas para este día.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Hora</th><th>Paciente</th><th>Documento</th><th>Profesional</th><th>Motivo</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (c of citas(); track c.id) {
+          <tr [class.tachada]="c.estado === 'cancelada'">
+            <td><strong>{{ c.hora }}</strong></td>
+            <td>{{ c.paciente }}</td>
+            <td>{{ c.cedula }}</td>
+            <td>{{ c.profesional }}</td>
+            <td>{{ c.motivo }}</td>
+            <td><span class="estado" [class]="c.estado">{{ c.estado }}</span></td>
+            <td class="botones">
+              @if (c.estado === 'programada') {
+                <button class="pequeno" (click)="cambiarEstado(c, 'atendida')">Atendida</button>
+                <button class="pequeno peligro" (click)="cambiarEstado(c, 'cancelada')">Cancelar</button>
+              } @else {
+                <button class="pequeno secundario" (click)="cambiarEstado(c, 'programada')">Reabrir</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

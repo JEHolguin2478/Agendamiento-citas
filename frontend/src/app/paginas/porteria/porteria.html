@@ -1,0 +1,78 @@
+<h2>Portería — Registro y asignación de citas</h2>
+
+<!-- ============ PASO 1: buscar por cédula ============ -->
+<section class="tarjeta">
+  <h3><span class="paso">1</span> Documento del paciente</h3>
+  <!-- [(ngModel)] = "two-way binding": lo que se escribe va a la variable y viceversa -->
+  <form class="buscador" (ngSubmit)="buscar()">
+    <input
+      name="cedula"
+      [(ngModel)]="cedula"
+      placeholder="Número de cédula"
+      inputmode="numeric"
+      autocomplete="off"
+      autofocus
+    />
+    <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
+    @if (cedulaBuscada()) {
+      <button type="button" class="secundario" (click)="nuevoPaciente()">Otro paciente</button>
+    }
+  </form>
+  @if (error()) {
+    <p class="alerta-error">{{ error() }}</p>
+  }
+</section>
+
+@if (exito()) {
+  <p class="alerta-exito">{{ exito() }}</p>
+}
+
+<!-- ============ PASO 2: datos personales ============ -->
+@if (cedulaBuscada(); as cedula) {
+  <section class="tarjeta">
+    <h3><span class="paso">2</span> Datos personales</h3>
+
+    @if (editando()) {
+      @if (!paciente()) {
+        <p class="alerta-aviso">El documento <strong>{{ cedula }}</strong> no está registrado. Ingresa sus datos.</p>
+      }
+      <!--
+        Así se usa un componente hijo:
+          [cedula]="..."      → le PASAMOS datos (input)
+          (guardado)="..."    → ESCUCHAMOS su aviso (output); $event es el paciente guardado
+      -->
+      <app-formulario-paciente
+        [cedula]="cedula"
+        [paciente]="paciente()"
+        [permitirCancelar]="paciente() !== null"
+        (guardado)="alGuardarPaciente($event)"
+        (cancelado)="editando.set(false)"
+      />
+    } @else if (paciente(); as p) {
+      <dl class="datos">
+        <div><dt>Paciente</dt><dd>{{ p.nombres }} {{ p.apellidos }}</dd></div>
+        <div><dt>Documento</dt><dd>{{ p.tipo_documento }} {{ p.cedula }}</dd></div>
+        <div><dt>Nacimiento</dt><dd>{{ p.fecha_nacimiento }}</dd></div>
+        <div><dt>Teléfono</dt><dd>{{ p.telefono }}</dd></div>
+        <div><dt>EPS</dt><dd>{{ p.eps || '—' }}</dd></div>
+        <div><dt>Dirección</dt><dd>{{ p.direccion || '—' }}</dd></div>
+      </dl>
+      <button class="secundario" (click)="editando.set(true)">Actualizar datos</button>
+    }
+  </section>
+}
+
+<!-- ============ PASO 3: agendar (solo cuando el paciente ya existe) ============ -->
+@if (paciente(); as p) {
+  @if (!editando()) {
+    <section class="tarjeta">
+      <h3><span class="paso">3</span> Agendar cita</h3>
+      <app-agendar-cita [paciente]="p" (agendada)="alAgendar($event)" />
+    </section>
+
+    <section class="tarjeta">
+      <h3>Próximas citas de {{ p.nombres }}</h3>
+      <app-lista-citas [citas]="citas()" />
+    </section>
+  }
+}

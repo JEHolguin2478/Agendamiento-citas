@@ -1,0 +1,2 @@
+# Nadie puede abrir estos archivos desde el navegador: solo los usa PHP por dentro.
+Require all denied

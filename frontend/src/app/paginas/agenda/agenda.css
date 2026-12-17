@@ -1,0 +1,34 @@
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.resumen {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.estado {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.estado.programada { background: #e3f1f6; color: #0b4f66; }
+.estado.atendida   { background: #e6f4ea; color: #1e6b34; }
+.estado.cancelada  { background: #fdecea; color: #a12a1f; }
+
+tr.tachada td:not(:last-child) {
+  color: #9aa5ad;
+  text-decoration: line-through;
+}
+
+.botones {
+  display: flex;
+  gap: 0.3rem;
+  justify-content: flex-end;
+}

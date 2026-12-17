@@ -1,0 +1,148 @@
+/* =====================================================================
+   Estilos GLOBALES: afectan a toda la aplicación.
+   Aquí van las clases que reutilizan varios componentes
+   (.tarjeta, .alerta-error, botones, tablas, formularios...).
+   ===================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f7f9;
+  color: #1f2a33;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  color: #0b4f66;
+}
+
+h3 {
+  margin: 0 0 0.75rem;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- Formularios ---- */
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+input,
+select {
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c9d3da;
+  border-radius: 6px;
+  background: white;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #7cc4dc;
+  border-color: #0f6e8c;
+}
+
+input:disabled {
+  background: #eef2f4;
+  color: #5f6f7a;
+}
+
+/* Angular agrega ng-invalid y ng-touched a los campos: los usamos para marcarlos en rojo */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: #d9534f;
+}
+
+/* ---- Botones ---- */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  background: #0f6e8c;
+  color: white;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #e3ebef;
+  color: #1f2a33;
+}
+
+button.peligro {
+  background: #c0392b;
+}
+
+button.pequeno {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ---- Mensajes ---- */
+.error {
+  color: #c0392b;
+  font-weight: 400;
+}
+
+.nota {
+  color: #5f6f7a;
+  font-size: 0.9rem;
+}
+
+.alerta-error,
+.alerta-exito,
+.alerta-aviso {
+  padding: 0.6rem 0.9rem;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+}
+
+.alerta-error { background: #fdecea; color: #a12a1f; }
+.alerta-exito { background: #e6f4ea; color: #1e6b34; }
+.alerta-aviso { background: #fff6e0; color: #7a5a00; }
+
+/* ---- Tablas ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e6ecef;
+}
+
+th {
+  background: #f0f5f7;
+  font-weight: 600;
+}

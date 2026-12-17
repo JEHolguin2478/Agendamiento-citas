@@ -1,0 +1,60 @@
+<form [formGroup]="form" (ngSubmit)="agendar()">
+  <div class="filtros">
+    <label>
+      Profesional
+      <!-- [ngValue] permite guardar el id como NÚMERO (value lo guardaría como texto) -->
+      <select formControlName="profesional_id" (change)="cargarHorarios()">
+        <option [ngValue]="0" disabled>Selecciona…</option>
+        @for (p of profesionales(); track p.id) {
+          <option [ngValue]="p.id">{{ p.nombre }} — {{ p.especialidad }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Fecha
+      <input type="date" formControlName="fecha" [min]="hoy" (change)="cargarHorarios()" />
+    </label>
+  </div>
+
+  <!-- Rejilla de horarios: verde = libre, gris = ocupada o ya pasó -->
+  @if (cargandoHorarios()) {
+    <p class="nota">Consultando horarios…</p>
+  } @else if (horarios().length > 0) {
+    <p class="nota">Elige una hora libre:</p>
+    <div class="horarios">
+      @for (h of horarios(); track h.hora) {
+        <button
+          type="button"
+          class="hora"
+          [class.elegida]="form.controls.hora.value === h.hora"
+          [disabled]="!h.libre"
+          (click)="elegirHora(h)"
+        >
+          {{ h.hora }}
+        </button>
+      }
+    </div>
+    @if (!hayHorasLibres()) {
+      <p class="alerta-error">No quedan horas libres ese día. Prueba otra fecha u otro profesional.</p>
+    }
+  } @else {
+    <p class="nota">Selecciona un profesional y una fecha para ver los horarios.</p>
+  }
+
+  <label>
+    Motivo de la consulta
+    <input formControlName="motivo" placeholder="Ej.: control, dolor de cabeza, revisión…" />
+  </label>
+
+  @if (error()) {
+    <p class="alerta-error">{{ error() }}</p>
+  }
+
+  <div class="acciones">
+    <button type="submit" [disabled]="guardando()">
+      {{ guardando() ? 'Agendando…' : 'Agendar cita' }}
+      @if (form.controls.hora.value) { a las {{ form.controls.hora.value }} }
+    </button>
+  </div>
+</form>

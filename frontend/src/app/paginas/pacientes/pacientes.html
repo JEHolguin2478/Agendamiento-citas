@@ -1,0 +1,91 @@
+<h2>Registro de pacientes</h2>
+
+<div class="distribucion" [class.con-detalle]="seleccionado()">
+  <!-- ============ Lista ============ -->
+  <section class="tarjeta">
+    <form class="buscador" (ngSubmit)="cargar()">
+      <input name="buscar" [(ngModel)]="buscar" placeholder="Buscar por cédula, nombre o apellido" />
+      <button type="submit">Buscar</button>
+    </form>
+
+    @if (error()) {
+      <p class="alerta-error">{{ error() }}</p>
+    }
+
+    @if (cargando()) {
+      <p class="nota">Cargando…</p>
+    } @else if (lista().length === 0) {
+      <p class="nota">No hay pacientes. Regístralos desde <strong>Portería</strong>.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Documento</th>
+            <th>Paciente</th>
+            <th>Edad</th>
+            <th>Teléfono</th>
+            <th>EPS</th>
+            <th>Citas pend.</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of lista(); track p.id) {
+            <tr [class.activa]="seleccionado()?.id === p.id">
+              <td>{{ p.tipo_documento }} {{ p.cedula }}</td>
+              <td>{{ p.apellidos }}, {{ p.nombres }}</td>
+              <td>{{ edad(p.fecha_nacimiento) }}</td>
+              <td>{{ p.telefono }}</td>
+              <td>{{ p.eps || '—' }}</td>
+              <td class="centro">{{ p.citas_pendientes }}</td>
+              <td><button class="pequeno" (click)="seleccionar(p)">Ver / Agendar</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <p class="nota">{{ lista().length }} paciente(s)</p>
+    }
+  </section>
+
+  <!-- ============ Detalle del paciente elegido ============ -->
+  @if (seleccionado(); as p) {
+    <aside>
+      <section class="tarjeta">
+        <div class="titulo-detalle">
+          <h3>{{ p.nombres }} {{ p.apellidos }}</h3>
+          <button class="secundario pequeno" (click)="cerrarDetalle()">✕</button>
+        </div>
+
+        @if (exito()) {
+          <p class="alerta-exito">{{ exito() }}</p>
+        }
+
+        @if (editando()) {
+          <app-formulario-paciente
+            [cedula]="p.cedula"
+            [paciente]="p"
+            [permitirCancelar]="true"
+            (guardado)="alGuardar($event)"
+            (cancelado)="editando.set(false)"
+          />
+        } @else {
+          <p class="nota">
+            {{ p.tipo_documento }} {{ p.cedula }} · {{ edad(p.fecha_nacimiento) }} años · Tel. {{ p.telefono }}
+            @if (p.correo) { · {{ p.correo }} }
+          </p>
+          <button class="secundario pequeno" (click)="editando.set(true)">Editar datos</button>
+        }
+      </section>
+
+      <section class="tarjeta">
+        <h3>Agendar con un profesional</h3>
+        <app-agendar-cita [paciente]="p" (agendada)="alAgendar($event)" />
+      </section>
+
+      <section class="tarjeta">
+        <h3>Próximas citas</h3>
+        <app-lista-citas [citas]="citas()" />
+      </section>
+    </aside>
+  }
+</div>
